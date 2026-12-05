@@ -876,7 +876,7 @@ body.tamil .milk-type-label {
 
     <div class="auth-gate-footer">
       <button type="button" class="auth-link-btn" onclick="sendPasswordReset()">Forgot Password? (Email accounts)</button>
-      <button type="button" class="auth-link-btn" style="color:var(--text-mid);font-size:11px;" onclick="toggleGateServerConfig()">⚙️ Server URL Settings (Android / Custom)</button>
+      <button type="button" class="auth-link-btn" style="display:none;color:var(--text-mid);font-size:11px;" onclick="toggleGateServerConfig()">⚙️ Server URL Settings (Android / Custom)</button>
       <div id="gateServerBox" style="display:none;width:100%;margin-top:4px;">
         <div style="display:flex;gap:6px;">
           <input type="url" class="form-input" id="gateServerUrlInput" placeholder="https://your-app.onrender.com" style="padding:7px 9px;font-size:12px;">
@@ -1088,7 +1088,7 @@ body.tamil .milk-type-label {
       <p id="firebaseStatusText">Sign in with Email or Mobile Number + Password to sync &amp; back up your data to MongoDB Atlas across Web and Android.</p>
       <span class="firebase-status" id="firebaseStatusBadge">⚠️ Local Only</span>
       <div class="cloud-meta-box" id="cloudAccountMeta" style="display:none;"></div>
-      <div class="server-url-row">
+      <div class="server-url-row" style="display:none;">
         <input type="url" class="server-url-input" id="serverUrlInput" placeholder="Backend URL (e.g. https://milkapp.onrender.com)">
         <button class="cloud-mini-btn secondary" style="flex:0 0 auto;min-width:auto;" onclick="saveServerUrlSetting()">Save URL</button>
       </div>
@@ -1096,7 +1096,7 @@ body.tamil .milk-type-label {
         <button class="cloud-mini-btn" id="btnCloudAuthAction" onclick="openAuthModal()">🔐 Sign In / Account</button>
         <button class="cloud-mini-btn secondary" onclick="syncLocalToCloud()">☁️ Sync Local → Atlas</button>
         <button class="cloud-mini-btn secondary" onclick="pullFromCloud()">⬇️ Pull from Atlas</button>
-        <button class="cloud-mini-btn secondary" onclick="testCloudServerHealth()">🩺 Test Server</button>
+        <button class="cloud-mini-btn secondary" style="display:none;" onclick="testCloudServerHealth()">🩺 Test Server</button>
       </div>
     </div>
   </div>
@@ -1298,9 +1298,9 @@ body.tamil .milk-type-label {
 <script src="vendor/firebase-auth-compat.js"></script>
 
 <script>
-// 1. PASTE YOUR RENDER BACKEND URL HERE (for Android APK)
-// On Web, it automatically uses window.location.origin if left as placeholder.
-const DEFAULT_CLOUD_API_URL = "https://YOUR_RENDER_APP.onrender.com";
+// 1. RENDER BACKEND URL (for Android APK)
+// On Web, it automatically uses window.location.origin.
+const DEFAULT_CLOUD_API_URL = "https://milk-app-mj21.onrender.com";
 
 // 2. FIREBASE WEB CONFIG (Loaded dynamically from backend .env /api/config & cached locally)
 let firebaseConfig = null;
