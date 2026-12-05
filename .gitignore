@@ -1,0 +1,10 @@
+node_modules/
+.env
+firebase-service-account.json
+*.json.bak
+*.bak
+.idea/
+android/.gradle/
+android/app/build/
+android/build/
+milkapp/

@@ -1,0 +1,6 @@
+{
+  "appId": "com.milkapp.app",
+  "appName": "Milk Delivery Book",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
