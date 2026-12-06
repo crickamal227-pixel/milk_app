@@ -4734,7 +4734,19 @@ function bootstrapAuth() {
 
 (async function initApp() {
   if (!isFirebaseConfigured) {
-    await loadFirebaseConfigFromServer();
+    if (localStorage.getItem('milkapp_guestOffline') !== '1') {
+      openAuthGate();
+      if (navigator.onLine !== false) {
+        showAuthError('⏳ Connecting to cloud server… (first launch may take ~30–50s)');
+      }
+    }
+    const ok = await loadFirebaseConfigFromServer();
+    if (ok) {
+      const errEl = document.getElementById('authErrorBox');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+    } else if (navigator.onLine !== false && localStorage.getItem('milkapp_guestOffline') !== '1') {
+      showAuthError('⚠️ Cloud server is waking up or unreachable. Tap Sign In to retry or Continue Offline below.');
+    }
   } else {
     loadFirebaseConfigFromServer().catch(() => {});
   }
