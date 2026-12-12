@@ -3993,11 +3993,11 @@ async function decryptBackupData(fileContent, pin) {
 // Open / Close Modal
 function openBackupModal() {
   const modal = document.getElementById('secureBackupModal');
-  if (modal) modal.classList.add('show');
+  if (modal) modal.classList.add('open');
 }
 function closeBackupModal() {
   const modal = document.getElementById('secureBackupModal');
-  if (modal) modal.classList.remove('show');
+  if (modal) modal.classList.remove('open');
 }
 document.getElementById('secureBackupModal').addEventListener('click', function(e){
   if(e.target === this) closeBackupModal();
